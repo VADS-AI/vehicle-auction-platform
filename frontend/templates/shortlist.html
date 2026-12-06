@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly Auction Shortlist | Auction Intelligence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span aria-hidden="true">◇</span> Auction<br>Intelligence</div>
+    <nav aria-label="Main navigation">
+      <span>Dashboard</span><span>Auction Inventory</span>
+      <a href="{{ url_for('shortlist') }}" aria-current="page">Weekly Shortlist</a>
+      <span>Valuations</span><span>Reports</span><span>Settings</span>
+    </nav>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">Riverside Motors</header>
+    <main>
+      <h1>Weekly Auction Shortlist</h1>
+      <p class="subtitle">Find the vehicles that fit your buying targets</p>
+      <div class="layout">
+        <section class="shortlist" aria-label="Auction shortlist">
+          <div class="metrics">
+            <div>Vehicles reviewed<strong>128</strong></div>
+            <div>Matching shortlist<strong>{{ vehicles|length }}</strong></div>
+            <div>Buying budget<strong>$150,000</strong></div>
+            <div>Updated<strong class="timestamp">Sample snapshot</strong></div>
+          </div>
+          <form class="filters" method="get" action="{{ url_for('shortlist') }}">
+            <label>Auction
+              <select name="auction">
+                <option value="">All auctions</option>
+                {% for option in auctions %}
+                <option {% if option == auction %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>Make / model
+              <select name="model">
+                <option value="">All makes / models</option>
+                {% for option in models %}
+                <option {% if option == model %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>Max mileage
+              <select name="mileage">
+                <option value="">Any mileage</option>
+                {% for option in mileage_options %}
+                <option value="{{ option }}" {% if option == mileage %}selected{% endif %}>{{ '{:,}'.format(option) }} mi</option>
+                {% endfor %}
+              </select>
+            </label>
+            <button class="primary" type="submit">Apply</button>
+            <button type="submit" name="export" value="csv">Export CSV</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Vehicle</th><th scope="col">Mileage</th><th scope="col">Current bid</th><th scope="col">Est. resale</th><th scope="col">Max bid</th><th scope="col">Est. profit</th><th scope="col">Decision</th></tr></thead>
+              <tbody>
+                {% for v in vehicles %}
+                <tr class="{{ 'selected' if v == selected else '' }}">
+                  <th scope="row">
+                    <a class="vehicle" href="{{ url_for('shortlist', auction=auction, model=model, mileage=mileage, vehicle=v.id) }}" {% if v == selected %}aria-current="true"{% endif %}>
+                      <img src="{{ url_for('static', filename=v.id ~ '.webp') }}" alt="">
+                      <span>{{ v.name }}<small>{{ v.auction }}</small></span>
+                    </a>
+                  </th>
+                  <td>{{ '{:,}'.format(v.mileage) }} mi</td><td>{{ v.bid|money }}</td>
+                  <td>{{ v.resale|money }}</td><td>{{ v.max_bid|money }}</td>
+                  <td class="{{ 'profit' if v.profit >= 0 else 'loss' }}">{{ v.profit|money }}</td>
+                  <td><span class="decision {{ v.decision|lower }}">{{ v.decision }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="empty">No vehicles match these filters. <a href="{{ url_for('shortlist') }}">Clear filters</a></td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote"><span>Estimated profit uses the current bid and includes fees, transport, and reconditioning.</span><span>Illustrative data</span></p>
+        </section>
+        {% if selected %}
+        <aside class="details" aria-labelledby="vehicle-title">
+          <h2 id="vehicle-title">{{ selected.name }}</h2>
+          <img class="hero" src="{{ url_for('static', filename=selected.id ~ ('-large.webp' if selected.id == 'camry' else '.webp')) }}" alt="{{ selected.name }}">
+          <dl>
+            <div><dt>Estimated resale<small>{{ selected.low|money }} – {{ selected.high|money }}</small></dt><dd class="major profit">{{ selected.resale|money }}</dd></div>
+            <div class="highlight"><dt>Maximum recommended bid</dt><dd class="major">{{ selected.max_bid|money }}</dd></div>
+          </dl>
+          <h3>Cost breakdown</h3>
+          <dl>
+            <div><dt>Buyer fees</dt><dd>{{ selected.buyer_fee|money }}</dd></div>
+            <div><dt>Transport</dt><dd>{{ selected.transport|money }}</dd></div>
+            <div><dt>Reconditioning</dt><dd>{{ selected.reconditioning|money }}</dd></div>
+            <div class="highlight"><dt>Target profit</dt><dd class="major profit">{{ selected.target_profit|money }}</dd></div>
+          </dl>
+          <h3>Recent comparable sales</h3>
+          <table class="comps">
+            <thead><tr><th scope="col">Mileage</th><th scope="col">Sale price</th></tr></thead>
+            <tbody>
+            {% for miles, price in selected.comps %}
+              <tr><td>{{ '{:,}'.format(miles) }} mi</td><td>{{ price|money }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </aside>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>
