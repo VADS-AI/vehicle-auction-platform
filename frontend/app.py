@@ -1,7 +1,7 @@
 import csv
 from io import StringIO
 
-from flask import Flask, Response, render_template, request
+from flask import Flask, Response, render_template, request, redirect, url_for
 
 from sample_data import VEHICLES
 
@@ -13,7 +13,14 @@ def money(value):
     return f"${value:,.0f}" if value >= 0 else f"-${-value:,.0f}"
 
 
-@app.get("/")
+@app.route("/", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        return redirect(url_for("shortlist"))
+    return render_template("login.html")
+
+
+@app.get("/shortlist")
 def shortlist():
     auction = request.args.get("auction", "")
     model = request.args.get("model", "")
