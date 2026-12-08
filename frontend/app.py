@@ -1,8 +1,7 @@
 import csv
 from io import StringIO
 
-from flask import Flask, Response, render_template, request, redirect, url_for
-
+from flask import Flask, Response, redirect, render_template, request, url_for
 from sample_data import VEHICLES
 
 app = Flask(__name__)
