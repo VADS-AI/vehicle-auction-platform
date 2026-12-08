@@ -1,0 +1,84 @@
+name: VADS Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+      - '*_feature'
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and Test VADS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Display build information
+        run: |
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+          echo "Build Number: $GITHUB_RUN_NUMBER"
+          echo "Triggered By: $GITHUB_ACTOR"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r frontend/requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Validate Python syntax
+        run: python -m compileall -q frontend
+
+      - name: Execute Ruff
+        run: ruff check frontend/ tests/
+
+      - name: Execute automated tests
+        run: |
+          python -m pytest \
+            --cov=frontend \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            --cov-report=html \
+            --junitxml=test-results.xml
+
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vads-test-reports
+          path: |
+            coverage.xml
+            test-results.xml
+            htmlcov/
+          retention-days: 30
+
+      - name: Create deployment artifact
+        run: |
+          mkdir -p dist
+          git archive --format=zip \
+            --output=dist/vads-${GITHUB_SHA}.zip \
+            HEAD frontend/
+
+      - name: Publish deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vads-build-${{ github.sha }}
+          path: dist/*.zip
+          retention-days: 30
