@@ -10,13 +10,12 @@
   <aside class="sidebar">
     <div class="brand"><span aria-hidden="true">◇</span> Auction<br>Intelligence</div>
     <nav aria-label="Main navigation">
-      <span>Dashboard</span><span>Auction Inventory</span>
+      <a href="{{ url_for('portal') }}">← VADS Home</a>
       <a href="{{ url_for('shortlist') }}" aria-current="page">Weekly Shortlist</a>
-      <span>Valuations</span><span>Reports</span><span>Settings</span>
     </nav>
   </aside>
   <div class="workspace">
-    <header class="topbar">Riverside Motors</header>
+    <header class="topbar">Riverside Motors | Weekly Shortlist</header>
     <main>
       <h1>Weekly Auction Shortlist</h1>
       <p class="subtitle">Find the vehicles that fit your buying targets</p>
@@ -109,6 +108,7 @@
         {% endif %}
       </div>
     </main>
+    {% include 'footer.html' %}
   </div>
 </body>
 </html>
