@@ -1,7 +1,8 @@
 import csv
 from io import StringIO
 
-from flask import Flask, Response, render_template, request, redirect, url_for
+from flask import Flask, Response, redirect, render_template, request, url_for
+
 from frontend.sample_data import VEHICLES
 
 app = Flask(__name__, template_folder='frontend/templates', static_folder='frontend/static', static_url_path='/static')

@@ -7,7 +7,7 @@ def test_login_submit(client):
         }
     )
     assert response.status_code == 302
-    assert response.headers["Location"] == "/shortlist"
+    assert response.headers["Location"] == "/portal"
 
 # def test_intentional_failure():
 #     assert 1 == 2, "This test is designed to fail"

@@ -42,17 +42,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r frontend/requirements.txt
           pip install -r requirements-dev.txt
-
       - name: Validate Python syntax
-        run: python -m compileall -q frontend
-
+        run: python -m compileall -q app.py frontend
       - name: Execute Ruff
-        run: ruff check frontend/ tests/
+        run: ruff check app.py frontend tests/   
 
       - name: Execute automated tests
         run: |
           python -m pytest \
-            --cov=frontend \
+            --cov==app --cov=frontend \
             --cov-report=term-missing \
             --cov-report=xml \
             --cov-report=html \
@@ -74,7 +72,7 @@ jobs:
           mkdir -p dist
           git archive --format=zip \
             --output=dist/vads-${GITHUB_SHA}.zip \
-            HEAD frontend/
+            HEAD app.py frontend/
 
       - name: Publish deployment artifact
         uses: actions/upload-artifact@v4
