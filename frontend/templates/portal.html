@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application Portal | VADS</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:#eef2f6; color:#17283e; font:16px/1.5 Arial,sans-serif; }
+header { background:#142d4c; color:white; padding:22px 32px; }
+header strong { font-size:26px; } header small { display:block; color:#dce3eb; }
+main { flex:1; width:100%; max-width:1200px; margin:auto; padding:32px 24px; }
+h1 { margin:0 0 4px; font-size:28px; } .intro { color:#607086; margin:0 0 28px; }
+.modules { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+.module { display:flex; flex-direction:column; min-height:190px; background:white; border:1px solid #dce3eb; border-radius:12px; padding:22px; color:inherit; text-decoration:none; }
+.module h2 { font-size:18px; margin:12px 0 6px; } .module p { font-size:14px; color:#607086; margin:0 0 18px; }
+.module .status { margin-top:auto; font-size:13px; font-weight:bold; color:#607086; }
+.symbol { font-size:24px; color:#19599e; font-weight:bold; }
+.active { border:2px solid #19599e; box-shadow:0 4px 16px #142d4c12; } .active:hover,.active:focus-visible { background:#f3f8ff; outline:3px solid #19599e; outline-offset:3px; }
+.active .status { color:#19599e; } .pending { background:#f9fbfd; }
+@media(max-width:480px) { main { padding:24px 16px; } header { padding:18px; } }
+</style>
+</head>
+<body>
+<header><strong>◇ VADS</strong><small>Vehicle Auction Decision Support</small></header>
+<main>
+<h1>Welcome, Riverside Motors</h1>
+<p class="intro">Select a business function to get started.</p>
+<section class="modules" aria-label="Application modules">
+<a class="module active" href="{{ url_for('shortlist') }}"><span class="symbol" aria-hidden="true">▤</span><h2>Weekly Auction Shortlist</h2><p>Discover recommended auction purchases and evaluate vehicle opportunities.</p><span class="status">Open shortlist →</span></a>
+<article class="module pending"><span class="symbol" aria-hidden="true">◇</span><h2>Vehicle Valuations</h2><p>Predict vehicle resale prices.</p><span class="status">Coming Soon</span></article>
+<article class="module pending"><span class="symbol" aria-hidden="true">◷</span><h2>Days-to-Sell Analysis</h2><p>Estimate how long vehicles will take to sell.</p><span class="status">Coming Soon</span></article>
+<article class="module pending"><span class="symbol" aria-hidden="true">↻</span><h2>Inventory Turnover</h2><p>Optimize inventory and working capital.</p><span class="status">Coming Soon</span></article>
+<article class="module pending"><span class="symbol" aria-hidden="true">$</span><h2>Maximum Bid Analysis</h2><p>Determine recommended auction bids.</p><span class="status">Coming Soon</span></article>
+<article class="module pending"><span class="symbol" aria-hidden="true">↗</span><h2>Profit Analysis</h2><p>Evaluate potential profitability.</p><span class="status">Coming Soon</span></article>
+<article class="module pending"><span class="symbol" aria-hidden="true">◎</span><h2>Acquisition Intelligence</h2><p>Rank purchasing opportunities.</p><span class="status">Coming Soon</span></article>
+<article class="module pending"><span class="symbol" aria-hidden="true">▥</span><h2>Reports & Analytics</h2><p>Review business performance.</p><span class="status">Coming Soon</span></article>
+</section>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VADS | Btech Corp.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#e5e7eb;color:#17283e;font:16px/1.5 Arial,sans-serif}header{background:#151a22;color:white;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand strong{display:block;font-size:25px}.brand small{display:block;color:#a9bfdc;font-size:12px}.login{background:#19599e;color:white;text-decoration:none;font-weight:bold;padding:10px 22px;border-radius:6px}.login:hover,.login:focus-visible{background:#124477}main{flex:1;display:grid;place-items:center;padding:48px 20px}.hero{width:100%;max-width:1040px;background:white;border-radius:12px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.eyebrow{font-size:14px;color:#607086;font-weight:bold}h1{font-size:clamp(28px,3vw,42px);line-height:1.15;margin:10px 0 18px}.intro p{color:#607086;margin:0}.car{display:block;width:100%;height:auto;border-radius:4px}.promo{grid-column:1/-1;background:#e5e7eb;border:1px solid #aebaca;border-radius:8px;padding:20px 24px}.promo h2{display:flex;align-items:center;gap:10px;font-size:21px;color:#183650;margin:0 0 10px}.promo p{margin:0 0 10px;color:#607086}.promo .message{font-weight:bold;color:#19599e;border-top:1px solid #dce3eb;padding-top:12px}.promo .tagline{font-style:italic;font-size:14px;margin:0}.footer{text-align:center;padding:20px 12px;color:#607086;font-size:12px}.footer strong{display:block;color:#17283e;font-size:14px}@media(max-width:700px){.hero{grid-template-columns:1fr;padding:24px;gap:20px}main{padding:24px 16px}header{padding:16px}.promo{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><strong>VADS</strong><small>Vehicle Auction Decision Support</small></div><a class="login" href="{{ url_for('login') }}">Login</a></header>
+<main><section class="hero" aria-labelledby="headline">
+<div class="intro"><span class="eyebrow">A Btech Corp. Product</span><h1 id="headline">Intelligent Vehicle<br>Auction Decisions</h1><p>AI-powered vehicle acquisition and profitability analysis. Discover opportunities, evaluate recommended bids and make informed inventory decisions.</p></div>
+<img class="car" src="{{ url_for('static', filename='camry-large.webp') }}" alt="Toyota Camry">
+<aside class="promo" aria-labelledby="promo-title"><h2 id="promo-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#19599e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8 12 3 3 5-6"/></svg>The Cost of a Single Mistake</h2><p>Overpaying for a vehicle by just $500 or misjudging reconditioning costs can cost your dealership more than an entire year of a VADS subscription.</p><p class="message">Make smarter purchasing decisions. Minimize risk. Protect your profits.</p><p class="tagline">VADS &mdash; Your intelligent defense against costly purchasing decisions.</p></aside>
+</section></main>
+<footer class="footer"><strong>VADS | A Btech Corp. Product</strong>&copy; 2026 Btech Corp. All rights reserved.</footer>
+</body></html>
