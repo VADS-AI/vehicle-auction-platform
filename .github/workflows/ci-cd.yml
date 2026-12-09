@@ -80,3 +80,28 @@ jobs:
           name: vads-build-${{ github.sha }}
           path: dist/*.zip
           retention-days: 30
+          
+  deploy-staging:
+    name: Deploy VADS to Staging
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Download deployment artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: vads-build-${{ github.sha }}
+          path: dist/
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Verify AWS authentication
+        run: aws sts get-caller-identity
