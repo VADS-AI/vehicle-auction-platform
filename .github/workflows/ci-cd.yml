@@ -104,6 +104,5 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
           
-          aws-region: us-east-1
       - name: Verify AWS authentication
         run: aws sts get-caller-identity
