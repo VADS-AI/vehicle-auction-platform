@@ -70,10 +70,15 @@ jobs:
       - name: Create deployment artifact
         run: |
           mkdir -p dist
-          git archive --format=zip \
-            --output=dist/vads-${GITHUB_SHA}.zip \
-            HEAD app.py frontend/
+          VERSION=$(cat VERSION)
+          SHORT_SHA=$(git rev-parse --short=7 HEAD)
+          ARTIFACT_NAME="vads-${VERSION}-${SHORT_SHA}.zip"
 
+          git archive --format=zip \
+          --output="dist/${ARTIFACT_NAME}" \
+          HEAD app.py frontend/ VERSION
+
+          echo "Created artifact: ${ARTIFACT_NAME}"
       - name: Publish deployment artifact
         uses: actions/upload-artifact@v4
         with:
