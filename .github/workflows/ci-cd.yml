@@ -15,11 +15,12 @@ on:
 
 permissions:
   contents: read
-
 jobs:
   build-and-test:
     name: Build and Test VADS
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.package.outputs.version }}
 
     steps:
       - name: Checkout source code
@@ -67,6 +68,10 @@ jobs:
             htmlcov/
           retention-days: 30
 
+      - name: Get version
+        id: package
+        run: echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+
       - name: Create deployment artifact
         run: |
           mkdir -p dist
@@ -113,5 +118,8 @@ jobs:
       run: aws sts get-caller-identity
 
     - name: Upload release artifact to S3
+      env:
+        VERSION: ${{ needs.build-and-test.outputs.version }}
       run: |
-        aws s3 cp dist/ s3://vads-deployment-artifacts/releases/${{ github.sha }}/ --recursive --exclude "*" --include "*.zip"
+        test -n "$VERSION"
+        aws s3 cp dist/ "s3://vads-deployment-artifacts/releases/${VERSION}/" --recursive --exclude "*" --include "*.zip" --metadata "git-sha=${GITHUB_SHA},version=${VERSION}"
