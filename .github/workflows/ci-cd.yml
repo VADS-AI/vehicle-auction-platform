@@ -109,4 +109,4 @@ jobs:
 
     - name: Upload release artifact to S3
       run: |
-        aws s3 cp dist/ s3://vads-deployments-artifacts/releases/${{ github.sha }}/ --recursive --exclude "*" --include "*.zip"
+        aws s3 cp dist/ s3://vads-deployment-artifacts/releases/${{ github.sha }}/ --recursive --exclude "*" --include "*.zip"
